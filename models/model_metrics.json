@@ -1,0 +1,31 @@
+{
+    "model_accuracies": {
+        "Random Forest": 80.4,
+        "Decision Tree": 65.0,
+        "KNN": 78.8
+    },
+    "feature_importances": {
+        "Coding_Skills": 17.95,
+        "Business_Interest": 13.16,
+        "Science_Interest": 11.9,
+        "Design_Skills": 11.89,
+        "Mathematics": 11.39,
+        "Writing_Skills": 8.23,
+        "Communication_Skills": 7.96,
+        "Creativity": 7.22,
+        "Academic_Score": 6.4,
+        "Logical_Thinking": 3.91
+    },
+    "features": [
+        "Logical_Thinking",
+        "Coding_Skills",
+        "Communication_Skills",
+        "Creativity",
+        "Mathematics",
+        "Design_Skills",
+        "Writing_Skills",
+        "Science_Interest",
+        "Business_Interest",
+        "Academic_Score"
+    ]
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Path Counselor & Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for ML Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <h2>Aura<span>Career</span></h2>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="dashboard-tab">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="assessment-tab">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Career Quiz</span>
+                </button>
+                <button class="nav-btn" data-tab="class10-tab">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Class 10 Advisor</span>
+                </button>
+                <button class="nav-btn" data-tab="analytics-tab">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>ML Analytics</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>AI Career Recommender v1.0</p>
+                <span>ML-Powered Decision Engine</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-header">
+                <div class="search-bar-placeholder">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>System Status: <span class="status-badge online">Active</span></span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name">Welcome Student</span>
+                        <span class="user-role">Explorer</span>
+                    </div>
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Tab -->
+            <section id="dashboard-tab" class="tab-content active">
+                <div class="hero-section">
+                    <div class="hero-text">
+                        <h1>Discover Your Future with <span>AI Guidance</span></h1>
+                        <p>Evaluate your skills, discover career pathways across all departments, or receive specialized post-Class 10 advice based on your interests.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary start-assessment-trigger">
+                                <i class="fa-solid fa-play"></i> Start Quiz (College/Job)
+                            </button>
+                            <button class="btn btn-secondary start-class10-trigger">
+                                <i class="fa-solid fa-compass"></i> Class 10 Stream Guide
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <i class="fa-solid fa-compass-drafting floating-icon-large"></i>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon bg-blue"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>Fast ML Prediction</h3>
+                        <p>Leverages Random Forest models trained on diverse skillsets to recommend accurate careers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon bg-purple"><i class="fa-solid fa-route"></i></div>
+                        <h3>Interactive Roadmaps</h3>
+                        <p>Provides actionable, step-by-step career path guides, complete with certificates and courses.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon bg-green"><i class="fa-solid fa-book-open"></i></div>
+                        <h3>Class 10 Stream Counselor</h3>
+                        <p>Tailored stream matching (PCM, PCB, Commerce, Arts) to transition successfully from secondary school.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assessment / Quiz Tab -->
+            <section id="assessment-tab" class="tab-content">
+                <div class="section-title-area">
+                    <h2>Graduate & Professional Skill Assessment</h2>
+                    <p>Slide controls to reflect your capability (1 = Beginner, 10 = Expert). The machine learning model will calculate your ideal fit.</p>
+                </div>
+
+                <div class="assessment-container">
+                    <form id="assessment-form" class="glass-form">
+                        <!-- Model Selection -->
+                        <div class="form-row model-selector-wrapper">
+                            <label for="model_type"><i class="fa-solid fa-gears"></i> Select Machine Learning Model:</label>
+                            <select id="model_type" name="model_type" class="premium-select">
+                                <option value="random_forest">Random Forest (Highly Accurate)</option>
+                                <option value="decision_tree">Decision Tree (Highly Explainable)</option>
+                                <option value="knn">K-Nearest Neighbors (Instance-Based)</option>
+                            </select>
+                        </div>
+
+                        <div class="sliders-grid">
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-brain"></i> Logical Thinking</label>
+                                    <span class="slider-value" id="val-logical">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="logical_thinking" id="logical_thinking">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-code"></i> Coding Skills</label>
+                                    <span class="slider-value" id="val-coding">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="coding_skills" id="coding_skills">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-comments"></i> Communication</label>
+                                    <span class="slider-value" id="val-comm">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="communication_skills" id="communication_skills">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-wand-magic-sparkles"></i> Creativity</label>
+                                    <span class="slider-value" id="val-creativity">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="creativity" id="creativity">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-square-root-variable"></i> Mathematics</label>
+                                    <span class="slider-value" id="val-math">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="mathematics" id="mathematics">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-palette"></i> Design Skills</label>
+                                    <span class="slider-value" id="val-design">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="design_skills" id="design_skills">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-pen-nib"></i> Writing Skills</label>
+                                    <span class="slider-value" id="val-writing">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="writing_skills" id="writing_skills">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-flask"></i> Science Interest</label>
+                                    <span class="slider-value" id="val-science">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="science_interest" id="science_interest">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-briefcase"></i> Business Interest</label>
+                                    <span class="slider-value" id="val-business">5</span>
+                                </div>
+                                <input type="range" min="1" max="10" step="0.5" value="5" class="slider" name="business_interest" id="business_interest">
+                            </div>
+
+                            <div class="slider-item">
+                                <div class="slider-header">
+                                    <label><i class="fa-solid fa-star"></i> Academic Score / CGPA %</label>
+                                    <span class="slider-value" id="val-academic">75%</span>
+                                </div>
+                                <input type="range" min="50" max="100" step="1" value="75" class="slider" name="academic_score" id="academic_score">
+                            </div>
+                        </div>
+
+                        <div class="submit-wrapper">
+                            <button type="submit" class="btn btn-primary btn-large btn-glow">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Suitable Career
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Loading screen -->
+                    <div id="quiz-loader" class="loader-container hidden">
+                        <div class="spinner"></div>
+                        <p>ML Engine analyzing inputs...</p>
+                    </div>
+
+                    <!-- Career prediction output section -->
+                    <div id="career-output" class="output-container hidden">
+                        <div class="output-header-card">
+                            <div class="recommendation-badge">Recommended Path</div>
+                            <h2 id="career-title">Software Engineer</h2>
+                            <h4 id="career-dept">Department: Engineering & IT</h4>
+                            <p id="career-desc">Detailed explanation goes here.</p>
+                            <div class="badge-row">
+                                <div class="match-score">
+                                    <i class="fa-solid fa-gauge-high"></i> Match: <strong id="career-match">92%</strong>
+                                </div>
+                                <div class="model-badge">
+                                    <i class="fa-solid fa-microchip"></i> Model: <span id="model-tag">Random Forest</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid details -->
+                        <div class="result-details-grid">
+                            <div class="details-card">
+                                <h3><i class="fa-solid fa-list-check"></i> Core Skills Needed</h3>
+                                <ul id="skills-list" class="skills-bullets">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+
+                            <div class="details-card">
+                                <h3><i class="fa-solid fa-certificate"></i> Certifications to Boost Resume</h3>
+                                <ul id="certs-list" class="skills-bullets">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Roadmap timeline -->
+                        <div class="roadmap-card">
+                            <h3><i class="fa-solid fa-map-signs"></i> Structured Career Roadmap</h3>
+                            <div class="timeline" id="roadmap-timeline">
+                                <!-- Dynamic timeline steps -->
+                            </div>
+                        </div>
+
+                        <!-- Suggested Courses -->
+                        <div class="courses-card">
+                            <h3><i class="fa-solid fa-laptop-code"></i> Recommended Courses & Guides</h3>
+                            <div class="courses-grid" id="courses-container">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Alternatives -->
+                        <div class="alternatives-card">
+                            <h3><i class="fa-solid fa-arrow-up-right-dots"></i> Alternative High Match Careers</h3>
+                            <div class="alt-grid" id="alt-container">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class 10 counselor tab -->
+            <section id="class10-tab" class="tab-content">
+                <div class="section-title-area">
+                    <h2>Class 10 Stream Counselor</h2>
+                    <p>Designed for post-10th grade students. Pick your favorite subjects, interests, and hobbies to identify the right stream for your upper secondary school (Class 11/12) and career options.</p>
+                </div>
+
+                <div class="class10-container">
+                    <form id="class10-form" class="glass-form">
+                        <!-- Favorite subjects ratings -->
+                        <h3>1. Subject Affinities (1 = Dislike, 5 = Love)</h3>
+                        <div class="subject-grid-ratings">
+                            <div class="rating-box">
+                                <label>Mathematics</label>
+                                <div class="rating-stars" data-subject="math">
+                                    <input type="radio" name="math" value="5" id="m5"><label for="m5">5</label>
+                                    <input type="radio" name="math" value="4" id="m4"><label for="m4">4</label>
+                                    <input type="radio" name="math" value="3" id="m3" checked><label for="m3">3</label>
+                                    <input type="radio" name="math" value="2" id="m2"><label for="m2">2</label>
+                                    <input type="radio" name="math" value="1" id="m1"><label for="m1">1</label>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <label>Science</label>
+                                <div class="rating-stars" data-subject="science">
+                                    <input type="radio" name="science" value="5" id="s5"><label for="s5">5</label>
+                                    <input type="radio" name="science" value="4" id="s4"><label for="s4">4</label>
+                                    <input type="radio" name="science" value="3" id="s3" checked><label for="s3">3</label>
+                                    <input type="radio" name="science" value="2" id="s2"><label for="s2">2</label>
+                                    <input type="radio" name="science" value="1" id="s1"><label for="s1">1</label>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <label>Social Studies</label>
+                                <div class="rating-stars" data-subject="social">
+                                    <input type="radio" name="social" value="5" id="so5"><label for="so5">5</label>
+                                    <input type="radio" name="social" value="4" id="so4"><label for="so4">4</label>
+                                    <input type="radio" name="social" value="3" id="so3" checked><label for="so3">3</label>
+                                    <input type="radio" name="social" value="2" id="so2"><label for="so2">2</label>
+                                    <input type="radio" name="social" value="1" id="so1"><label for="so1">1</label>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <label>English & Literature</label>
+                                <div class="rating-stars" data-subject="english">
+                                    <input type="radio" name="english" value="5" id="e5"><label for="e5">5</label>
+                                    <input type="radio" name="english" value="4" id="e4"><label for="e4">4</label>
+                                    <input type="radio" name="english" value="3" id="e3" checked><label for="e3">3</label>
+                                    <input type="radio" name="english" value="2" id="e2"><label for="e2">2</label>
+                                    <input type="radio" name="english" value="1" id="e1"><label for="e1">1</label>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <label>Art & Fine Crafts</label>
+                                <div class="rating-stars" data-subject="art">
+                                    <input type="radio" name="art" value="5" id="a5"><label for="a5">5</label>
+                                    <input type="radio" name="art" value="4" id="a4"><label for="a4">4</label>
+                                    <input type="radio" name="art" value="3" id="a3" checked><label for="a3">3</label>
+                                    <input type="radio" name="art" value="2" id="a2"><label for="a2">2</label>
+                                    <input type="radio" name="art" value="1" id="a1"><label for="a1">1</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes for interest categories -->
+                        <h3>2. Which areas interest you?</h3>
+                        <div class="checkbox-selection-group">
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="interest" value="Coding & Technology">
+                                <span class="checkbox-box"><i class="fa-solid fa-code"></i> Coding & Technology</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="interest" value="Medical & Bio sciences">
+                                <span class="checkbox-box"><i class="fa-solid fa-dna"></i> Medical & Biology</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="interest" value="Business & Finance">
+                                <span class="checkbox-box"><i class="fa-solid fa-chart-line"></i> Business & Finance</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="interest" value="Arts & Literature">
+                                <span class="checkbox-box"><i class="fa-solid fa-palette"></i> Arts & Literature</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="interest" value="Public Speaking & Management">
+                                <span class="checkbox-box"><i class="fa-solid fa-bullhorn"></i> Public Speaking / Management</span>
+                            </label>
+                        </div>
+
+                        <!-- Checkboxes for hobbies -->
+                        <h3>3. What do you like to do in your free time?</h3>
+                        <div class="checkbox-selection-group">
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="hobby" value="Drawing/Designing">
+                                <span class="checkbox-box"><i class="fa-solid fa-compass-drafting"></i> Sketching & Designing</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="hobby" value="Problem Solving">
+                                <span class="checkbox-box"><i class="fa-solid fa-puzzle-piece"></i> Solve Puzzles & Riadles</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="hobby" value="Reading/Writing">
+                                <span class="checkbox-box"><i class="fa-solid fa-book"></i> Reading Articles & Writing</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="hobby" value="Experimenting">
+                                <span class="checkbox-box"><i class="fa-solid fa-flask-vial"></i> Experimenting / Tinkering</span>
+                            </label>
+                            <label class="premium-checkbox">
+                                <input type="checkbox" name="hobby" value="Trading/Selling">
+                                <span class="checkbox-box"><i class="fa-solid fa-sack-dollar"></i> Business/Trading Stocks</span>
+                            </label>
+                        </div>
+
+                        <div class="submit-wrapper">
+                            <button type="submit" class="btn btn-primary btn-large btn-glow">
+                                <i class="fa-solid fa-compass"></i> Calculate Recommended Stream
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Loading screen -->
+                    <div id="counselor-loader" class="loader-container hidden">
+                        <div class="spinner animate-spin"></div>
+                        <p>Counseling engine analyzing choices...</p>
+                    </div>
+
+                    <!-- Output Stream -->
+                    <div id="stream-output" class="output-container hidden">
+                        <div class="output-header-card stream-result-header">
+                            <div class="recommendation-badge">Recommended Stream</div>
+                            <h2 id="stream-title">Science (PCM)</h2>
+                            <p id="stream-desc">Detailed explanation goes here.</p>
+                            <div class="badge-row">
+                                <div class="match-score">
+                                    <i class="fa-solid fa-square-poll-vertical"></i> Affinity Score: <strong id="stream-match">85%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-details-grid">
+                            <div class="details-card">
+                                <h3><i class="fa-solid fa-book-bookmark"></i> Core Syllabus Electives</h3>
+                                <p id="stream-curriculum" class="syllabus-detail">Physics, Chemistry, Maths...</p>
+                            </div>
+                            <div class="details-card">
+                                <h3><i class="fa-solid fa-circle-info"></i> Career Advise Action plan</h3>
+                                <p id="stream-steps" class="roadmap-detail">Next step description.</p>
+                            </div>
+                        </div>
+
+                        <!-- Class 10 chart distribution -->
+                        <div class="details-card charts-detail-card">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Stream Compatibility Distribution</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="streamChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="roadmap-card">
+                            <h3><i class="fa-solid fa-briefcase"></i> Prominent Careers Under This Stream</h3>
+                            <div class="stream-careers-grid" id="stream-careers">
+                                <!-- Dynamic cards of careers -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ML Analytics Tab -->
+            <section id="analytics-tab" class="tab-content">
+                <div class="section-title-area">
+                    <h2>Machine Learning Model Performance & Analytics</h2>
+                    <p>Review the predictive logic of the system. View accuracy metrics of trained classification algorithms and feature importances calculated by the Random Forest classifier.</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="details-card">
+                        <h3><i class="fa-solid fa-square-poll-horizontal"></i> Algorithm Accuracy Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="accuracyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="details-card">
+                        <h3><i class="fa-solid fa-gauge-simple-high"></i> Feature Importance (Random Forest)</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="featuresChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-card report-card">
+                    <h3><i class="fa-solid fa-microchip"></i> System Decision Flow</h3>
+                    <div class="workflow-steps">
+                        <div class="flow-step">
+                            <span class="step-num">1</span>
+                            <h4>Input Vectors</h4>
+                            <p>Collects 10 skill and interest variables on scale metrics.</p>
+                        </div>
+                        <div class="flow-step">
+                            <span class="step-num">2</span>
+                            <h4>Preprocessing</h4>
+                            <p>Applies standard scaling (fit mean/std) via joblib scaler.</p>
+                        </div>
+                        <div class="flow-step">
+                            <span class="step-num">3</span>
+                            <h4>Ensemble Decision</h4>
+                            <p>Random Forest votes across 100 estimators to classify paths.</p>
+                        </div>
+                        <div class="flow-step">
+                            <span class="step-num">4</span>
+                            <h4>Resource Loading</h4>
+                            <p>Extracts database-linked roadmaps, certifications, and course APIs.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Custom scripts -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

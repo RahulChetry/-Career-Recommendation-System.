@@ -1,0 +1,5 @@
+{
+    "python.defaultInterpreterPath": "c:\\users\\asus\\appdata\\local\\programs\\python\\python311\\python.exe",
+    "python.terminal.activateEnvInSelectedTerminal": true,
+    "editor.formatOnSave": true
+}
